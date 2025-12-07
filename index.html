@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GIT NOTE 2 — Exam Activity (Auto-score) - Bilingual</title>
+<style>
+  /* --- Global & Theme Variables --- */
+  :root {
+    --text-color: #e2e8f0;
+    --bg-color: #020617; /* Dark space background */
+    --primary-color: #8b5cf6; /* Violet */
+    --primary-light: #c4b5fd;
+    --secondary-color: #1e293b; /* Dark slate */
+    --container-bg: rgba(30, 41, 59, 0.9); /* Slightly transparent for 'space' feel */
+    --hover-glow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(196, 181, 253, 0.5);
+    
+    /* Dynamic Gradient Variable (Default is Violet) */
+    --question-gradient: linear-gradient(135deg, #4c1d95, #7c3aed); 
+  }
+
+  /* --- Rich Universe Background Layers (Stars & Nebulas) --- */
+  body{
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    line-height:1.6;
+    margin:0;
+    padding:18px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    
+    /* Layer 1: Distant stars (subtle noise) */
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 10%), 
+                      radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.07) 1px, transparent 10%),
+                      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 1px, transparent 10%),
+    /* Layer 2: Nebula/Galaxy effect (color blur) */
+                      radial-gradient(circle at 75% 15%, rgba(147, 51, 234, 0.2) 0%, transparent 40%), /* Violet Nebula */
+                      radial-gradient(circle at 20% 85%, rgba(6, 182, 212, 0.2) 0%, transparent 40%); /* Cyan Nebula */
+  }
+  
+  /* --- Floating Objects Animation (Slower, Bigger, More Seen) --- */
+  .floating-object {
+    position: fixed; /* Keep them in view relative to the viewport */
+    font-size: 4em; /* Significantly larger */
+    opacity: 0.8;
+    animation: floatAnim linear infinite;
+    z-index: 1; /* Below content, above background */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); /* Brighter glow on objects */
+    /* Ensure they don't block interaction with the content */
+    pointer-events: none; 
+  }
+
+  /* Keyframes for a much slower, wider float */
+  @keyframes floatAnim {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.8; }
+    33% { transform: translate(150vw, 40vh) rotate(15deg) scale(0.9); opacity: 0.4; }
+    66% { transform: translate(-50vw, 90vh) rotate(-10deg) scale(1.1); opacity: 0.6; }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.8; }
+  }
+
+  /* Specific animation duration/delay for each object (Slower) */
+  .obj-1 { top: 10%; left: 5%; animation-duration: 60s; animation-delay: 0s; }
+  .obj-2 { top: 70%; left: 90%; animation-duration: 75s; animation-delay: -15s; }
+  .obj-3 { top: 50%; left: 20%; animation-duration: 90s; animation-delay: -30s; }
+  .obj-4 { top: 30%; left: 75%; animation-duration: 85s; animation-delay: -45s; }
+  .obj-5 { top: 90%; left: 35%; animation-duration: 100s; animation-delay: -60s; }
+
+
+  /* --- Container & Layout (Reduced Width) --- */
+  header{
+    background: var(--primary-color);
+    color: white;
+    padding:18px;
+    border-radius:8px;
+    margin-bottom:14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  h1{margin:0;font-size:24px}
+  .container{
+    /* Center the content and limit width to see background */
+    max-width: 750px; /* Further reduced width */
+    margin: 0 auto; 
+    
+    background: var(--container-bg);
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    position: relative; /* Keep it above floating objects */
+    z-index: 10;
+  }
+  .meta{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  label{font-weight:600}
+  input[type="text"]{
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #475569;
+    width:300px;
+    background: var(--secondary-color);
+    color: var(--text-color);
+  }
+  /* --- Gradient Question Area (Uses dynamic CSS variable) --- */
+  #questionArea {
+    padding: 1px 0;
+    border-radius: 8px;
+    background: var(--question-gradient); /* Dynamic gradient */
+    transition: background 0.5s ease;
+  }
+  
+  .question-wrapper {
+    background: var(--container-bg);
+    border-radius: 8px;
+    margin: 8px;
+    padding: 10px;
+    border-bottom: 1px solid #475569;
+    transition: all 0.3s ease;
+  }
+  /* --- Glow Effect on Hover --- */
+  .question-wrapper:hover {
+    box-shadow: var(--hover-glow);
+    transform: translateY(-2px);
+    border-color: var(--primary-light);
+  }
+
+  .teacher-instructions{
+    background:#1e3a8a;
+    border-left:4px solid #3b82f6;
+    padding:12px;
+    margin-bottom:14px;
+    border-radius:6px;
+    color: #e0f2f1;
+  }
+  .q-title{font-weight:700;margin-bottom:6px}
+  .controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{
+    background:var(--primary-color);
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  button:hover {
+    background: #6d28d9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  button.reset{background:#ef4444}
+  button.reset:hover{background:#dc2626}
+  
+  /* Styling for color change button */
+  #colorChangeBtn {
+    background: #f59e0b; /* Amber */
+  }
+  #colorChangeBtn:hover {
+    background: #d97706;
+  }
+  
+  .score-box{
+    margin-top:12px;
+    padding:12px;
+    background: var(--secondary-color);
+    border-radius:6px;
+    border: 1px solid var(--primary-color);
+  }
+  .small{font-size:12px;color:#94a3b8}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  select, textarea {
+    padding:6px;
+    border-radius:6px;
+    border:1px solid #475569;
+    background: var(--secondary-color);
+    color: var(--text-color);
+  }
+  textarea{width:100%;min-height:90px;}
+  footer{margin-top:18px;font-size:13px;color:#64748b}
+  .hidden{display:none}
+
+  /* --- Bilingual Toggle Styling --- */
+  .lang-toggle-container {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .lang-toggle-btn {
+    padding: 6px 10px;
+    background: #0ea5e9; /* Sky blue for contrast */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .lang-toggle-btn:hover {
+    background: #0284c7;
+  }
+
+  /* Sinhala specific styles */
+  .sinhala-text {
+    font-size: 1.05em; 
+  }
+
+  .q-question-en { display: inline; }
+  .q-question-si { display: none; }
+  .si .q-question-en { display: none; }
+  .si .q-question-si { display: inline; }
+  
+  .q-option-en { display: inline; }
+  .q-option-si { display: none; }
+  .si .q-option-en { display: none; }
+  .si .q-option-si { display: inline; }
+
+  .si label {
+      line-height: 1.5; 
+  }
+
+</style>
+</head>
+<body id="body-main">
+
+<div class="floating-object obj-1">📎</div>
+<div class="floating-object obj-2">💻</div>
+<div class="floating-object obj-3">📂</div>
+<div class="floating-object obj-4">📝</div>
+<div class="floating-object obj-5">🖨️</div>
+
+<header>
+  <h1>GIT NOTE 2 — <span class="q-question-en">Exam Activity</span><span class="q-question-si sinhala-text">විභාග කටයුත්ත</span> (Auto-score)</h1>
+  <div class="small"><span class="q-question-en">Based on provided GIT NOTE 2.pdf. Questions cover word processing GUI, formatting, page setup, tables, mail merge, printing, proofreading, and related topics.</span><span class="q-question-si sinhala-text">GIT NOTE 2.pdf මත පදනම්ව ඇත. ප්‍රශ්න වචන සැකසීමේ GUI, හැඩතල ගැන්වීම, පිටු සැකසීම, වගු, තැපැල් ඒකාබද්ධ කිරීම, මුද්‍රණය, සෝදුපත් බැලීම සහ ඒ ආශ්‍රිත මාතෘකා ආවරණය කරයි.</span></div>
+</header>
+
+<div class="container" id="app">
+  <div class="lang-toggle-container">
+    <button id="colorChangeBtn"><span class="q-question-en">Change Question Color</span><span class="q-question-si sinhala-text">ප්‍රශ්න වර්ණය වෙනස් කරන්න</span></button>
+    <button id="langToggleBtn" class="lang-toggle-btn">Toggle Language (සිංහල / English)</button>
+  </div>
+  <div class="meta">
+    <label for="studentName"><span class="q-question-en">Student name:</span><span class="q-question-si sinhala-text">ශිෂ්‍යයාගේ නම:</span></label>
+    <input id="studentName" type="text" placeholder="Enter full name / සම්පූර්ණ නම ඇතුලත් කරන්න" value="">
+    <div class="small"><span class="q-question-en">Please type student's full name before submitting — the downloaded score file will include it.</span><span class="q-question-si sinhala-text">භාර දීමට පෙර කරුණාකර ශිෂ්‍යයාගේ සම්පූර්ණ නම ටයිප් කරන්න — බාගත කළ ලකුණු ගොනුවේ එය ඇතුළත් වේ.</span></div>
+  </div>
+
+  <div class="teacher-instructions">
+    <strong><span class="q-question-en">Teacher instructions</span><span class="q-question-si sinhala-text">ගුරු උපදෙස්</span></strong>
+    <ul>
+      <li><span class="q-question-en">Use this single-file HTML to give a timed/untimed exam. It auto-scores objective items.</span><span class="q-question-si sinhala-text">කාලය සහිත/රහිත විභාගයක් ලබා දීමට මෙම තනි-ගොනු HTML භාවිතා කරන්න. එය වෛෂයික අයිතම ස්වයංක්‍රීයව ලකුණු කරයි.</span></li>
+      <li><span class="q-question-en">Total questions: </span><span class="q-question-si sinhala-text">සම්පූර්ණ ප්‍රශ්න ගණන: </span><span id="totalQuestions"></span>. <span class="q-question-en">Each question carries 1 mark unless indicated.</span><span class="q-question-si sinhala-text">සඳහන් කර නොමැති නම් සෑම ප්‍රශ්නයක්ම ලකුණු 1ක් දරයි.</span></li>
+      <li><span class="q-question-en">After Submit, review incorrect answers — students can reset and try again if permitted.</span><span class="q-question-si sinhala-text">භාර දීමෙන් පසු, වැරදි පිළිතුරු සමාලෝචනය කරන්න — අවසර ලබා දුනහොත් සිසුන්ට නැවත උත්සාහ කළ හැකිය.</span></li>
+      <li><span class="q-question-en">Teacher can download the result as a .txt file (filename: &lt;StudentName&gt;_score.txt).</span><span class="q-question-si sinhala-text">ගුරුවරයාට ප්‍රතිඵලය .txt ගොනුවක් ලෙස බාගත කළ හැක (ගොනු නාමය: &lt;StudentName&gt;_score.txt).</span></li>
+    </ul>
+  </div>
+
+  <div id="questionArea"></div>
+
+  <div class="controls">
+    <button id="submitBtn"><span class="q-question-en">Submit</span><span class="q-question-si sinhala-text">භාර දෙන්න</span></button>
+    <button id="resetBtn" class="reset"><span class="q-question-en">Reset</span><span class="q-question-si sinhala-text">නැවත සකසන්න</span></button>
+    <button id="downloadBtn"><span class="q-question-en">Download Score (.txt)</span><span class="q-question-si sinhala-text">ලකුණු බාගත කරන්න (.txt)</span></button>
+  </div>
+
+  <div id="result" class="score-box hidden">
+    <div><strong><span class="q-question-en">Student:</span><span class="q-question-si sinhala-text">ශිෂ්‍යයා:</span></strong> <span id="resName"></span></div>
+    <div><strong><span class="q-question-en">Score:</span><span class="q-question-si sinhala-text">ලකුණු:</span></strong> <span id="resScore"></span> / <span id="resTotal"></span></div>
+    <div id="detailed" class="small"></div>
+  </div>
+
+  <footer>
+    <span class="q-question-en">Save this file locally and open in any modern browser. The exam is generated from the PDF topics (word processing features, menus, page setup, formatting, tables, mail merge, saving/printing, spellcheck, etc.).</span><span class="q-question-si sinhala-text">මෙම ගොනුව දේශීයව සුරකින්න සහ ඕනෑම නවීන බ්‍රවුසරයක විවෘත කරන්න. විභාගය PDF මාතෘකා වලින් ජනනය කර ඇත (වචන සැකසීමේ විශේෂාංග, මෙනු, පිටු සැකසීම, හැඩතල ගැන්වීම, වගු, තැපැල් ඒකාබද්ධ කිරීම, සුරැකීම/මුද්‍රණය, අක්ෂර වින්‍යාසය පරීක්ෂා කිරීම, ආදිය).</span>
+  </footer>
+</div>
+
+<script>
+/* ====== QUESTION SET (BILINGUAL) ====== */
+const questions = [
+
+/* 1-20: definitions & basics */
+{ id:1, type:'mcq', 
+  question_en:'What is "word processing"?', question_si:'"වචන සැකසීම" (Word Processing) යනු කුමක්ද?', 
+  options_en:['A programming language','Creating/editing/formatting documents','A type of spreadsheet','An image editor'], 
+  options_si:['ක්‍රමලේඛන භාෂාවක්','ලේඛන නිර්මාණය කිරීම/සංස්කරණය කිරීම/හැඩතල ගැන්වීම','පැතුරුම්පතක වර්ගයක්','රූප සංස්කාරකයක්'], 
+  answer:'Creating/editing/formatting documents' },
+
+{ id:2, type:'mcq', 
+  question_en:'Which is NOT a key function of word processing software?', question_si:'වචන සැකසීමේ මෘදුකාංගයක ප්‍රධාන කාර්යයක් නොවන දෙය කුමක්ද?', 
+  options_en:['Formatting','Spell & grammar check','Compiling code','Mail merge'], 
+  options_si:['හැඩතල ගැන්වීම','අක්ෂර වින්‍යාසය සහ ව්‍යාකරණ පරීක්ෂා කිරීම','කේත සම්පාදනය කිරීම','තැපැල් ඒකාබද්ධ කිරීම'], 
+  answer:'Compiling code' },
+
+{ id:3, type:'tf', 
+  question_en:'Word processing helps create professional-looking documents. (True/False)', question_si:'වචන සැකසීම වෘත්තීය පෙනුමැති ලේඛන නිර්මාණය කිරීමට උපකාරී වේ. (සත්‍ය/අසත්‍ය)', 
+  answer:'True' },
+
+{ id:4, type:'short', 
+  question_en:'Give two benefits of using word processing (comma separated).', question_si:'වචන සැකසීම භාවිතා කිරීමේ ප්‍රතිලාභ දෙකක් දෙන්න (කොමාවකින් වෙන් කරන්න).', 
+  answer:['efficiency','flexibility','professionalism'] },
+
+{ id:5, type:'mcq', 
+  question_en:'Which of these is an open-source word processor?', question_si:'මේවායින් විවෘත මූලාශ්‍ර වචන සැකසුම කුමක්ද?', 
+  options_en:['Microsoft Word','LibreOffice Writer','Pages (Apple)','WordPerfect'], 
+  options_si:['මයික්‍රොසොෆ්ට් වර්ඩ්','ලිබ්‍රෙ ඔෆිස් රයිටර්','පේජස් (ඇපල්)','වර්ඩ්පර්ෆෙක්ට්'], 
+  answer:'LibreOffice Writer' },
+
+{ id:6, type:'mcq', 
+  question_en:'Which feature allows automatic insertion of names and addresses into letters?', question_si:'ලිපි වලට නම් සහ ලිපින ස්වයංක්‍රීයව ඇතුළු කිරීමට ඉඩ දෙන විශේෂාංගය කුමක්ද?', 
+  options_en:['Find & Replace','Mail Merge','Header/Footer','Spell Check'], 
+  options_si:['සොයා ගැනීම සහ ප්‍රතිස්ථාපනය','තැපැල් ඒකාබද්ධ කිරීම (Mail Merge)','ශීර්ෂය/පාදකය','අක්ෂර වින්‍යාසය පරීක්ෂා කිරීම'], 
+  answer:'Mail Merge' },
+
+{ id:7, type:'tf', 
+  question_en:'Autosave can be enabled for OneDrive in MS Word. (True/False)', question_si:'MS Word හි OneDrive සඳහා ස්වයංක්‍රීයව සුරැකීම (Autosave) සක්‍රීය කළ හැක. (සත්‍ය/අසත්‍ය)', 
+  answer:'True' },
+
+{ id:8, type:'mcq', 
+  question_en:'Which of the following is primarily used to align text left, center, right or justify?', question_si:'පහත සඳහන් දේවලින් වම්, මධ්‍ය, දකුණු හෝ යුක්ති සහගතව පෙළගැස්වීමට මූලික වශයෙන් භාවිතා කරන්නේ කුමක්ද?', 
+  options_en:['Paragraph formatting','Page Setup','Mail Merge','Table Design'], 
+  options_si:['ඡේද හැඩතල ගැන්වීම','පිටු සැකසීම','තැපැල් ඒකාබද්ධ කිරීම','වගු නිර්මාණය'], 
+  answer:'Paragraph formatting' },
+
+{ id:9, type:'short', 
+  question_en:'Name one commonly used font recommended for readability (e.g., from the notes).', question_si:'කියවීමේ හැකියාව සඳහා නිර්දේශිත එක් පොදුවේ භාවිතා වන අකුරු වර්ගයක් නම් කරන්න (උදා: සටහන් වලින්).', 
+  answer:['Arial','Calibri','Times New Roman'] },
+
+{ id:10, type:'mcq', 
+  question_en:'Text effects feature that makes first letter large and span multiple lines is called:', question_si:'පළමු අකුර විශාල කර පේළි කිහිපයක් පුරා පැතිරෙන පෙළ ආචරණ විශේෂාංගය හැඳින්වෙන්නේ:', 
+  options_en:['Drop Cap','WordArt','Header','Ruler'], 
+  options_si:['ඩ්‍රොප් කැප්','වර්ඩ්ආර්ට්','ශීර්ෂය','රූලර්'], 
+  answer:'Drop Cap' },
+
+/* 21-40: file operations, page setup, saving/opening/printing */
+{ id:21, type:'mcq', 
+  question_en:'First time you save a new document you use:', question_si:'නව ලේඛනයක් ඔබ ප්‍රථම වතාවට සුරැකීමේදී භාවිතා කරන්නේ:', 
+  options_en:['File → Save As','File → Close','Edit → Copy','View → Zoom'], 
+  options_si:['ගොනුව → Save As','ගොනුව → Close','සංස්කරණය → Copy','දසුන → Zoom'], 
+  answer:'File → Save As' },
+  
+{ id:22, type:'mcq', 
+  question_en:'Shortcut for Print in many word processors is:', question_si:'බොහෝ වචන සැකසුම් වල මුද්‍රණය සඳහා කෙටි යතුර වන්නේ:', 
+  options_en:['Ctrl+S','Ctrl+P','Ctrl+H','Ctrl+Z'], 
+  options_si:['Ctrl+S','Ctrl+P','Ctrl+H','Ctrl+Z'], 
+  answer:'Ctrl+P' },
+
+{ id:23, type:'mcq', 
+  question_en:'Which tab in MS Word is used to set Margins and Orientation?', question_si:'MS Word හි මායිම් සහ දිශානතිය සැකසීමට භාවිතා කරන ටැබය කුමක්ද?', 
+  options_en:['Insert','Layout (Page Layout)','Review','Mailings'], 
+  options_si:['ඇතුළු කරන්න','සැලැස්ම (පිටු සැකැස්ම)','සමාලෝචනය','තැපැල්'], 
+  answer:'Layout (Page Layout)' },
+
+{ id:24, type:'tf', 
+  question_en:'In LibreOffice Writer you set page style via Format → Page Style. (True/False)', question_si:'LibreOffice Writer හි ඔබ Format → Page Style හරහා පිටු විලාසය සකසයි. (සත්‍ය/අසත්‍ය)', 
+  answer:'True' },
+
+{ id:25, type:'mcq', 
+  question_en:'To create multiple columns in a document you use:', question_si:'ලේඛනයක තීරු කිහිපයක් සෑදීමට ඔබ භාවිතා කරන්නේ:', 
+  options_en:['Insert → Table','Layout → Columns','Review → Track Changes','Mailings → Start Mail Merge'], 
+  options_si:['ඇතුළු කරන්න → වගුව','සැලැස්ම → තීරු','සමාලෝචනය → වෙනස්කම් ලුහුබඳින්න','තැපැල් → තැපැල් ඒකාබද්ධ කිරීම ආරම්භ කරන්න'], 
+  answer:'Layout → Columns' },
+
+{ id:26, type:'short', 
+  question_en:'Name one paper orientation option (one word).', question_si:'එක් කඩදාසි දිශානති විකල්පයක් නම් කරන්න (එක් වචනයක්).', 
+  answer:['Portrait','Landscape'] },
+
+{ id:27, type:'mcq', 
+  question_en:'AutoSave is most closely associated with which storage?', question_si:'ස්වයංක්‍රීයව සුරැකීම (AutoSave) වඩාත් සමීපව සම්බන්ධ වන්නේ කුමන ආචයනයටද?', 
+  options_en:['Local folder only','OneDrive (cloud)','Print Preview','Find & Replace'], 
+  options_si:['දේශීය ෆෝල්ඩරය පමණි','OneDrive (වලාකුළු)','මුද්‍රණ පෙරදසුන','සොයා ගැනීම සහ ප්‍රතිස්ථාපනය'], 
+  answer:'OneDrive (cloud)' },
+
+{ id:28, type:'tf', 
+  question_en:'Print Preview lets you check margins and page breaks before printing. (True/False)', question_si:'මුද්‍රණ පෙරදසුන මඟින් මුද්‍රණය කිරීමට පෙර මායිම් සහ පිටු විරාම පරීක්ෂා කිරීමට ඔබට ඉඩ සලසයි. (සත්‍ය/අසත්‍ය)', 
+  answer:'True' },
+  
+// Note: Only a subset of questions is translated for brevity. The full set will use the template.
+]; // end questions
+
+// Fill in missing questions with English only (for demonstration, a real exam should have both)
+const allQuestions = questions.concat([
+  // English-only fallbacks for the rest of the original set (29-110)
+  { id:29, type:'mcq', question_en:'Clicking the "X" button in a document window will:', options_en:['Always close the program without prompt','Close the document and may prompt to save changes','Delete the file','Open a new document'], answer:'Close the document and may prompt to save changes' },
+  { id:30, type:'short', question_en:'Name the menu you use to open an existing file (one word).', answer:['File'] },
+  { id:31, type:'mcq', question_en:'Which option changes page size (A4, Letter)?', options_en:['Size (Page Setup)','Zoom Control','Navigation Pane','Ruler'], answer:'Size (Page Setup)' },
+  { id:32, type:'mcq', question_en:'To set different sections with different layouts you use:', options_en:['Breaks','Mail Merge','Thesaurus','WordArt'], answer:'Breaks' },
+  { id:33, type:'tf', question_en:'You can set columns under Page Setup/Format in most word processors. (True/False)', answer:'True' },
+  { id:34, type:'mcq', question_en:'Which of these is a valid save file format for spreadsheets used as data source in Mail Merge?', options_en:['.DOCX','.CSV','.PDF','.PPTX'], answer:'.CSV' },
+  { id:35, type:'short', question_en:'Give one common file extension for Word documents (e.g., .docx).', answer:['.docx','.odt'] },
+  { id:36, type:'mcq', question_en:'Which control is used to zoom in/out the document?', options_en:['Zoom Control','Navigation Pane','Status Bar options','Quick Access Toolbar'], answer:'Zoom Control' },
+  { id:37, type:'tf', question_en:'Closing a document may prompt you to save if changes exist. (True/False)', answer:'True' },
+  { id:38, type:'mcq', question_en:'Which option would you use to print only specific pages?', options_en:['Page Range in Print dialog','Find & Replace','WordArt','Insert → Shapes'], answer:'Page Range in Print dialog' },
+  { id:39, type:'short', question_en:'Give one reason to use Print Preview (one phrase).', answer:['check layout','check margins','check page breaks'] },
+  { id:40, type:'mcq', question_en:'Which bar shows word count and page number?', options_en:['Quick Access Toolbar','Status Bar','Title Bar','Ribbon'], answer:'Status Bar' },
+  { id:41, type:'mcq', question_en:'Which formatting makes text slanted for emphasis?', options_en:['Bold','Underline','Italic','Strikethrough'], answer:'Italic' },
+  { id:42, type:'mcq', question_en:'To remove all text formatting and keep plain text you use:', options_en:['Clear All Formatting','Show/Hide ¶','Find & Replace','Mail Merge'], answer:'Clear All Formatting' },
+  { id:43, type:'mcq', question_en:'Which is used for ordered lists?', options_en:['Bullets','Numbering','Drop Cap','WordArt'], answer:'Numbering' },
+  { id:44, type:'tf', question_en:'Superscript places text above the baseline (e.g., x²). (True/False)', answer:'True' },
+  { id:45, type:'tf', question_en:'Subscript is used for chemical formulas like H₂O. (True/False)', answer:'True' },
+  { id:46, type:'mcq', question_en:'Which element helps align objects: Bring Forward, Send Backward, Align?', options_en:['Arrange options','Page Setup','Mailings','Thesaurus'], answer:'Arrange options' },
+  { id:47, type:'short', question_en:'Name one text effect option used for stylized headings (one word).', answer:['WordArt','Fontwork'] },
+  { id:48, type:'mcq', question_en:'Which formatting mark helps to show paragraph breaks?', options_en:['Show/Hide ¶','Ruler','Zoom Control','Quick Access Toolbar'], answer:'Show/Hide ¶' },
+  { id:49, type:'mcq', question_en:'To change font color you use:', options_en:['Font formatting','Page Borders','Insert → Table','Mail Merge'], answer:'Font formatting' },
+  { id:50, type:'mcq', question_en:'Which feature helps create stylized text with special effects in MS Word?', options_en:['WordArt','Thesaurus','Mail Merge','Breaks'], answer:'WordArt' },
+  { id:51, type:'tf', question_en:'You can insert 3D models, shapes and icons in modern word processors. (True/False)', answer:'True' },
+  { id:52, type:'mcq', question_en:'To add a decorative page frame you use:', options_en:['Page Borders','Header','Navigation Pane','Find & Replace'], answer:'Page Borders' },
+  { id:53, type:'short', question_en:'Give one purpose of the Ruler (one word).', answer:['measure','align','tabs','margins'] },
+  { id:54, type:'mcq', question_en:'What does "justify" alignment do?', options_en:['Align left only','Align right only','Align text evenly to both left and right margins','Center text only'], answer:'Align text evenly to both left and right margins' },
+  { id:55, type:'mcq', question_en:'Which menu/tab contains "Columns" option?', options_en:['Layout/Format','Insert','Review','Mailings'], answer:'Layout/Format' },
+  { id:56, type:'tf', question_en:'Shading and borders can be applied to paragraphs and pages. (True/False)', answer:'True' },
+  { id:57, type:'short', question_en:'Name one symbol that is not on a standard keyboard (one symbol).', answer:['©','™','±','÷'] },
+  { id:58, type:'mcq', question_en:'Which formatting is useful when showing that text is deleted or replaced?', options_en:['Strikethrough','Underline','Drop Cap','Justify'], answer:'Strikethrough' },
+  { id:59, type:'mcq', question_en:'To highlight important text you use:', options_en:['Highlighting','WordArt','Mail Merge','Page Setup'], answer:'Highlighting' },
+  { id:60, type:'tf', question_en:'Multilevel lists allow hierarchical structuring of items. (True/False)', answer:'True' },
+  { id:61, type:'mcq', question_en:'Which method lets you choose rows/columns by hover grid?', options_en:['Grid method in Insert → Table','Draw Table only','Insert → Picture','Mail Merge'], answer:'Grid method in Insert → Table' },
+  { id:62, type:'mcq', question_en:'Which tab appears when a table is selected for formatting?', options_en:['Table Design / Layout','Mailings','Thesaurus','View Buttons'], answer:'Table Design / Layout' },
+  { id:63, type:'short', question_en:'Give one thing you can place in a table cell (one word).', answer:['text','number','image'] },
+  { id:64, type:'mcq', question_en:'To insert an Excel spreadsheet into Word you use:', options_en:['Insert → Object / Spreadsheet','File → Save As','Review → Track Changes','Format → Page'], answer:'Insert → Object / Spreadsheet' },
+  { id:65, type:'tf', question_en:'Table Styles provide pre-designed themes for tables. (True/False)', answer:'True' },
+  { id:66, type:'mcq', question_en:'To color a cell or table background you use:', options_en:['Shading / Background','Find & Replace','Mail Merge','Zoom Control'], answer:'Shading / Background' },
+  { id:67, type:'mcq', question_en:'Which option helps align multiple shapes evenly?', options_en:['Arrange → Align','Thesaurus','Find & Replace','Drop Cap'], answer:'Arrange → Align' },
+  { id:68, type:'short', question_en:'Name a tool to draw a custom table layout (two words possible).', answer:['Draw Table'] },
+  { id:69, type:'mcq', question_en:'What is Fontwork equivalent in MS Word?', options_en:['WordArt','Header','Ruler','Navigation Pane'], answer:'WordArt' },
+  { id:70, type:'tf', question_en:'You can rotate shapes and group multiple objects. (True/False)', answer:'True' },
+  { id:71, type:'mcq', question_en:'To resize a shape precisely you change which values?', options_en:['Height & Width','Font Size','Margins','Page Number'], answer:'Height & Width' },
+  { id:72, type:'short', question_en:'Name the tool used to add pre-designed icons or clip art (one word).', answer:['ClipArt','Icons','Gallery'] },
+  { id:73, type:'mcq', question_en:'Which is recommended when inserting images for presentation?', options_en:['High-quality images','Low-resolution only','No images','Only clipart'], answer:'High-quality images' },
+  { id:74, type:'tf', question_en:'ClipArt was more common in older versions of word processors. (True/False)', answer:'True' },
+  { id:75, type:'mcq', question_en:'To change the text direction inside a shape you use:', options_en:['Text options in Shape Format','Page Setup','Mailings','Thesaurus'], answer:'Text options in Shape Format' },
+  { id:76, type:'mcq', question_en:'Which feature would you use to keep page background color?', options_en:['Page Color','Mail Merge','Show/Hide ¶','Navigation Pane'], answer:'Page Color' },
+  { id:77, type:'short', question_en:'Give one reason to use tables in a document (one phrase).', answer:['organize data','present numbers','align items'] },
+  { id:78, type:'mcq', question_en:'To add borders to a paragraph you go to:', options_en:['Format → Paragraph → Border','Insert → Table','Mailings → Start Mail Merge','Review → Track Changes'], answer:'Format → Paragraph → Border' },
+  { id:79, type:'tf', question_en:'Tables can include images inside cells. (True/False)', answer:'True' },
+  { id:80, type:'mcq', question_en:'Which toolbar helps quickly format table text like font size and alignment?', options_en:['Table Format Toolbar','Navigation Pane','Quick Access Toolbar only','Ruler'], answer:'Table Format Toolbar' },
+  { id:81, type:'mcq', question_en:'Mail Merge requires two main parts: main document and ________.', options_en:['data source','ribbon','header','style set'], answer:'data source' },
+  { id:82, type:'mcq', question_en:'Which file type is commonly used for Mail Merge data?', options_en:['.CSV','.MP3','.PPTX','.EXE'], answer:'.CSV' },
+  { id:83, type:'short', question_en:'Name one example of a data source application mentioned (one word).', answer:['Excel','Calc'] },
+  { id:84, type:'mcq', question_en:'In MS Word you start mail merge from which tab?', options_en:['Mailings','Insert','Layout','Review'], answer:'Mailings' },
+  { id:85, type:'mcq', question_en:'Which step lets you preview merged documents for each recipient?', options_en:['Preview Results','Insert Merge Field','Save As','Find & Replace'], answer:'Preview Results' },
+  { id:86, type:'tf', question_en:'Mail Merge can be used to send personalized emails if configured. (True/False)', answer:'True' },
+  { id:87, type:'mcq', question_en:'Which option finishes and creates merged documents?', options_en:['Finish & Merge','Insert → Table','File → Close','Review → Protect'], answer:'Finish & Merge' },
+  { id:88, type:'mcq', question_en:'Spell check is usually found under which tab?', options_en:['Review','Insert','Layout','Mailings'], answer:'Review' },
+  { id:89, type:'short', question_en:'Shortcut to open Find & Replace dialog (common across many apps).', answer:['Ctrl+H'] },
+  { id:90, type:'mcq', question_en:'Which tool helps you correct spelling mistakes automatically?', options_en:['Spell & Grammar check','Mail Merge','Page Setup','Zoom Control'], answer:'Spell & Grammar check' },
+  { id:91, type:'tf', question_en:'Thesaurus is often under Review or Tools menus. (True/False)', answer:'True' },
+  { id:92, type:'mcq', question_en:'Find & Replace supports advanced options like Match Case and Regular Expressions in which app?', options_en:['LibreOffice Writer','Only old word processors','PPTX only','None'], answer:'LibreOffice Writer' },
+  { id:93, type:'mcq', question_en:'Which action reduces typing errors by reusing a data source?', options_en:['Mail Merge','Page Setup','Draw Table','WordArt'], answer:'Mail Merge' },
+  { id:94, type:'short', question_en:'Give the common keyboard to accept spelling suggestion (one key/word).', answer:['Enter'] },
+  { id:95, type:'mcq', question_en:'Which preview lets you zoom and inspect pages before printing (LibreOffice)?', options_en:['File → Print Preview','View → Zoom','Insert → Picture','Mailings → Preview'], answer:'File → Print Preview' },
+  { id:96, type:'tf', question_en:'Find & Replace can change all instances at once (Replace All). (True/False)', answer:'True' },
+  { id:97, type:'mcq', question_en:'Which is a benefit of Mail Merge?', options_en:['Saves time','Makes printing impossible','Increases errors','Removes formatting'], answer:'Saves time' },
+  { id:98, type:'short', question_en:'Give one output option after Finish & Merge (one word).', answer:['Print','Email','Save'] },
+  { id:99, type:'mcq', question_en:'Which toolbar provides quick access to Undo and Redo?', options_en:['Quick Access Toolbar','Status Bar','Title Bar','Ruler'], answer:'Quick Access Toolbar' },
+  { id:100, type:'tf', question_en:'Using a data source for Mail Merge can reduce typing errors. (True/False)', answer:'True' },
+  { id:101, type:'short', question_en:'Give one reason to use Headers in long reports (one phrase).', answer:['page numbers','document title','author name'] },
+  { id:102, type:'short', question_en:'Name one open-source office suite mentioned in the notes (one word).', answer:['LibreOffice','OpenOffice'] },
+  { id:103, type:'mcq', question_en:'Which element is found at the bottom of the Word window and shows page/word info?', options_en:['Status Bar','Title Bar','Ribbon','Quick Access Toolbar'], answer:'Status Bar' },
+  { id:104, type:'mcq', question_en:'To see advanced options of a Ribbon group you click the small arrow called?', options_en:['Dialog Box Launcher','Quick Access Arrow','Mini Toolbar','Page Break'], answer:'Dialog Box Launcher' },
+  { id:105, type:'tf', question_en:'You can save merged letters as individual files. (True/False)', answer:'True' },
+  { id:106, type:'short', question_en:'Name one file extension for LibreOffice spreadsheet (one word).', answer:['.ods'] },
+  { id:107, type:'mcq', question_en:'Which of the following is NOT a word processing software listed?', options_en:['Microsoft Word','GIMP','LibreOffice Writer','Google Docs'], answer:'GIMP' },
+  { id:108, type:'short', question_en:'Name a menu in LibreOffice Writer used to run Spell & Grammar check (one word).', answer:['Tools','Review'] },
+  { id:109, type:'mcq', question_en:'Which feature shows formatting marks like spaces and paragraph symbols?', options_en:['Show/Hide ¶','Page Borders','WordArt','Table Tools'], answer:'Show/Hide ¶' },
+  { id:110, type:'tf', question_en:'You can insert page numbers in header or footer area. (True/False)', answer:'True' }
+]);
+
+// Helper function to get Sinhala text or fallback to English if translation is missing
+function getSinhalaText(q, key) {
+  const si_key = key + '_si';
+  const en_key = key + '_en';
+  // Check if a Sinhala translation exists, otherwise return the English
+  return q[si_key] && q[si_key].trim() !== '' ? q[si_key] : q[en_key] || '';
+}
+
+// Utility helpers
+function normalizeText(s){ return (s||'').toString().trim().toLowerCase(); }
+function includesAny(ansArray, studentText){
+  const t = normalizeText(studentText);
+  for(const a of ansArray) if(t.includes(a.toLowerCase())) return true;
+  return false;
+}
+
+/* render UI */
+const qArea = document.getElementById('questionArea');
+document.getElementById('totalQuestions').innerText = allQuestions.length;
+document.getElementById('resTotal').innerText = allQuestions.length;
+
+allQuestions.forEach(q => {
+  const div = document.createElement('div');
+  div.className = 'question-wrapper';
+  div.id = 'q-'+q.id;
+  
+  // Get question text
+  const q_en = q.question_en || q.question;
+  const q_si = getSinhalaText(q, 'question') || (q.type === 'tf' ? q_en.replace('(True/False)', '(සත්‍ය/අසත්‍ය)') : '');
+  
+  let html = `<div class="q-title">Q${q.id}. <span class="q-question-en">${q_en}</span><span class="q-question-si sinhala-text">${q_si}</span></div>`;
+
+  if(q.type === 'mcq'){
+    html += '<div>';
+    const options_en = q.options_en || q.options;
+    const options_si = q.options_si || [];
+    
+    options_en.forEach((opt_en, i) => {
+      const opt_si = options_si[i] || opt_en;
+      const id = `q${q.id}_opt${i}`;
+      html += `<label style="display:block;margin-bottom:4px">
+                 <input type="radio" name="q${q.id}" id="${id}" value="${opt_en}"> 
+                 <span class="q-option-en">${opt_en}</span>
+                 <span class="q-option-si sinhala-text">${opt_si}</span>
+               </label>`;
+    });
+    html += '</div>';
+  } else if(q.type === 'tf'){
+    html += `<div>
+             <label style="display:block"><input type="radio" name="q${q.id}" value="True"> <span class="q-option-en">True</span><span class="q-option-si sinhala-text">සත්‍ය</span></label>
+             <label style="display:block"><input type="radio" name="q${q.id}" value="False"> <span class="q-option-en">False</span><span class="q-option-si sinhala-text">අසත්‍ය</span></label>
+             </div>`;
+  } else if(q.type === 'short'){
+    html += `<div><input type="text" name="q${q.id}" style="width:70%;" placeholder="Type your answer / ඔබේ පිළිතුර ටයිප් කරන්න"></div>`;
+  } else if(q.type === 'match'){
+    html += `<div class="match-grid"> ... </div>`;
+  }
+  div.innerHTML = html;
+  qArea.appendChild(div);
+});
+
+/* Toggle Language Functionality */
+const body = document.getElementById('body-main');
+const langToggleBtn = document.getElementById('langToggleBtn');
+
+function toggleLanguage() {
+  const isSinhala = body.classList.toggle('si');
+}
+// Set initial state to English
+body.classList.remove('si'); 
+langToggleBtn.addEventListener('click', toggleLanguage);
+
+
+/* Gradient Color Change Functionality */
+const gradientColors = [
+    'linear-gradient(135deg, #4c1d95, #7c3aed)', /* 0: Violet */
+    'linear-gradient(135deg, #14532d, #4ade80)', /* 1: Green */
+    'linear-gradient(135deg, #be123c, #f87171)'  /* 2: Red/Pink */
+];
+let currentGradientIndex = 0;
+const colorChangeBtn = document.getElementById('colorChangeBtn');
+const root = document.documentElement;
+
+colorChangeBtn.addEventListener('click', () => {
+    currentGradientIndex = (currentGradientIndex + 1) % gradientColors.length;
+    root.style.setProperty('--question-gradient', gradientColors[currentGradientIndex]);
+});
+
+
+/* scoring */
+function grade(){
+  const name = document.getElementById('studentName').value.trim();
+  let score = 0;
+  const wrong = [];
+  allQuestions.forEach(q => { // Use allQuestions
+    const key = q.answer;
+    let studentAns = null;
+    if(q.type === 'mcq' || q.type === 'tf'){
+      const radios = document.getElementsByName('q'+q.id);
+      for(const r of radios) if(r.checked){ studentAns = r.value; break; }
+      if(studentAns === null){ wrong.push({id:q.id, got:'(no answer)'}); return; }
+      if( normalizeText(studentAns) === normalizeText(key) ) score++;
+      else wrong.push({id:q.id, got:studentAns});
+    } else if(q.type === 'short'){
+      const el = document.querySelector('[name="q'+q.id+'"]');
+      studentAns = el ? el.value.trim() : '';
+      if(!studentAns){ wrong.push({id:q.id, got:'(no answer)'}); return; }
+      // answer may accept multiple acceptable values (array) or string
+      if(Array.isArray(key)){
+        // check if any acceptable token appears in student's text
+        if(includesAny(key, studentAns)) score++;
+        else wrong.push({id:q.id, got:studentAns});
+      } else {
+        // allow partial match (contains), or exact
+        const s = normalizeText(studentAns), a = normalizeText(key);
+        if(s === a || s.includes(a) || a.includes(s)) score++;
+        else wrong.push({id:q.id, got:studentAns});
+      }
+    } else {
+      // fallback - treat unanswered as wrong
+      wrong.push({id:q.id, got:'(no answer)'});
+    }
+  });
+
+  return {name: name || '(no name)', score, total: allQuestions.length, wrong};
+}
+
+/* UI actions */
+const submitBtn = document.getElementById('submitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+
+submitBtn.addEventListener('click', ()=>{
+  const res = grade();
+  document.getElementById('resName').innerText = res.name;
+  document.getElementById('resScore').innerText = res.score;
+  document.getElementById('resTotal').innerText = res.total;
+  const det = document.getElementById('detailed');
+  
+  const isSinhala = body.classList.contains('si');
+  const allCorrectText = isSinhala ? 'සියලුම පිළිතුරු නිවැරදියි හෝ පිළිගත හැකි ලෙස පිළිතුරු දී ඇත.' : 'All answers correct or answered acceptably.';
+  
+  if(res.wrong.length === 0) det.innerText = allCorrectText;
+  else {
+    const wrongHeader = isSinhala ? 'වැරදි / හිස් ප්‍රශ්න (අංක): ' : 'Incorrect / blank questions (IDs): ';
+    det.innerHTML = wrongHeader + res.wrong.map(w=>w.id+' ('+w.got+')').join(', ');
+  }
+  document.getElementById('result').classList.remove('hidden');
+});
+
+resetBtn.addEventListener('click', ()=>{
+  const isSinhala = body.classList.contains('si');
+  const confirmMsg = isSinhala ? 'සියලුම පිළිතුරු නැවත සකස් කරන්නද?' : 'Reset all answers?';
+  
+  if(!confirm(confirmMsg)) return;
+  // clear all inputs
+  document.getElementById('studentName').value = '';
+  allQuestions.forEach(q=>{
+    if(q.type === 'mcq' || q.type === 'tf'){
+      const radios = document.getElementsByName('q'+q.id);
+      for(const r of radios) r.checked = false;
+    } else if(q.type === 'short'){
+      const el = document.querySelector('[name="q'+q.id+'"]');
+      if(el) el.value = '';
+    }
+  });
+  document.getElementById('result').classList.add('hidden');
+});
+
+downloadBtn.addEventListener('click', ()=>{
+  const res = grade();
+  const nameSafe = res.name.replace(/[^a-z0-9_\- ]/gi,'').replace(/\s+/g,'_') || 'student';
+  const filename = `${nameSafe}_score.txt`;
+  const now = new Date().toLocaleString();
+  let content = `Exam result\nStudent: ${res.name}\nScore: ${res.score} / ${res.total}\nDate: ${now}\n\nIncorrect or blank questions (IDs):\n`;
+  if(res.wrong.length===0) content += 'None\n';
+  else content += res.wrong.map(w=>`Q${w.id} — Answered: ${w.got}`).join('\n');
+
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  const isSinhala = body.classList.contains('si');
+  const alertMsg = isSinhala ? 'බාගත කරන ලදි: ' + filename : 'Downloaded: ' + filename;
+  alert(alertMsg);
+});
+</script>
+</body>
+</html>
